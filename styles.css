@@ -1375,3 +1375,34 @@ html[data-theme=dark] .wk-reference-diagram img.wk-ref-light,html:not([data-them
 .article-page .article-references em,.citation-tooltip .citation-preview-text em {font-style:italic;font-weight:400;}
 .subalbum-card:is([href="gallery-laboratory-experiments.html"],[href="#gallery-laboratory-experiments"]) .subalbum-cover:has(img){position:relative;min-width:0;min-height:0;overflow:hidden;}
 .subalbum-card:is([href="gallery-laboratory-experiments.html"],[href="#gallery-laboratory-experiments"]) .subalbum-cover img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:50% 33%;}
+
+/* V6.81: vector theme icons and mobile-only layout repairs. */
+.mast-nav .nav-tools .theme svg {display:block;width:17px;height:17px;flex:none;}
+.appearance-modes button svg{width:15px;height:15px;flex:none;}
+@media screen and (max-width:760px){
+ .masthead,.mast-info,.mast-nav,.mast-nav .nav,.band-body,.home-band .band-inner,main.wrap,.academic-cv,.cv-block,.article-page,.article-layout,.article-body,.article-toc {min-width:0;max-width:100%;}
+ .mast-nav{flex-wrap:wrap;gap:8px;align-items:center;}
+ .mast-nav .nav{display:flex;flex:1 1 100%;flex-wrap:wrap;gap:6px 13px;order:2;margin:0;}
+ .mast-nav .nav-tools{order:1;margin-left:auto;flex:0 0 auto;}
+ .mast-info{flex:1 1 0;overflow-wrap:anywhere;}
+ .mast-info p,.mast-name,.academic-cv a,.article-body a,.article-body p,.article-references li,.band-body a{overflow-wrap:anywhere;}
+ .article-page .article-layout{grid-template-columns:minmax(0,1fr);gap:18px;}
+ .article-page .article-toc{grid-row:1;position:static;max-height:none;overflow:visible;}
+ .article-page .article-body{grid-column:1;}
+ .article-page .article-body figure,.reaction-source-figure,.wk-reference-diagram{min-width:0;max-width:100%;}
+ .article-page .article-body figure img{max-width:100%;height:auto;object-fit:contain;}
+ .article-page .article-body table{display:block;max-width:100%;overflow-x:auto;}
+ .article-page .article-body pre{max-width:100%;overflow-x:auto;}
+ .academic-cv :is(.cv-row,.cv-entry,.cv-entry-content,.cv-main,.cv-detail,.cv-date,.cv-dates){min-width:0;overflow-wrap:anywhere;}
+ .article-page .article-heading,.reaction-heading-meta,.article-action-row{min-width:0;flex-wrap:wrap;}
+ .article-page .article-toc .toc-links{max-width:100%;}
+}
+@media screen and (max-width:480px){
+ .masthead{align-items:flex-start;}
+ .masthead .portrait{flex-shrink:0;}
+ .mast-nav .nav-tools{max-width:100%;}
+ .subalbum-grid,.article-page .related-post-grid{grid-template-columns:minmax(0,1fr);}
+ .reaction-page .reaction-timeline{min-width:0;}
+ .article-page .article-end,.article-page .article-share{flex-wrap:wrap;}
+ .article-page .article-body .wk-reference-diagram{margin-inline:0;}
+}

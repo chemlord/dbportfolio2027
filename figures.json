@@ -1,0 +1,46 @@
+{
+  "full-mechanism": {
+    "dark": "assets/wolff-kishner/full-mechanism-dark.webp",
+    "light": "assets/wolff-kishner/full-mechanism-light.png"
+  },
+  "hydrazone-mechanism": {
+    "dark": "assets/wolff-kishner/hydrazone-mechanism-dark.webp",
+    "light": "assets/wolff-kishner/hydrazone-mechanism-light.webp"
+  },
+  "methylene-mechanism": {
+    "dark": "assets/wolff-kishner/methylene-mechanism-dark.webp",
+    "light": "assets/wolff-kishner/methylene-mechanism-light.webp"
+  },
+  "reagents": {
+    "dark": "assets/wolff-kishner/reagents-dark.png",
+    "light": "assets/wolff-kishner/reagents-light.png"
+  },
+  "example": {
+    "dark": "assets/wolff-kishner/example-dark.png",
+    "light": "assets/wolff-kishner/example-light.png"
+  },
+  "predict-product": {
+    "dark": "assets/wolff-kishner/predict-product-dark.webp",
+    "light": "assets/wolff-kishner/predict-product-light.png"
+  },
+  "predict-hydrazone": {
+    "dark": "assets/wolff-kishner/predict-hydrazone-dark.webp",
+    "light": "assets/wolff-kishner/predict-hydrazone-light.webp"
+  },
+  "predict-methylene": {
+    "dark": "assets/wolff-kishner/predict-methylene-dark.webp",
+    "light": "assets/wolff-kishner/predict-methylene-light.webp"
+  },
+  "boxed-overview": {
+    "dark": "assets/wolff-kishner/boxed-overview-dark.webp",
+    "light": "assets/wolff-kishner/boxed-overview-light.webp"
+  },
+  "general-scheme": {
+    "dark": "assets/wolff-kishner/general-scheme-dark.webp",
+    "light": "assets/wolff-kishner/general-scheme-light.webp"
+  },
+  "reference-5": {
+    "dark": "assets/wolff-kishner/reference-5-dark.webp",
+    "light": "assets/wolff-kishner/reference-5-light.webp"
+  }
+}

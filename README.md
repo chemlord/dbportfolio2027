@@ -202,3 +202,10 @@ Reference article titles use regular weight; citation years, volumes and DOI sty
 
 ## V6.80
 Reference titles use regular weight and journal volume numbers use italics; publication years, links and numbered lists remain unchanged. Replaced the Laboratory Experiments cover on the homepage and the Laboratory & Research gallery page with the supplied photo. Target repository: https://github.com/chemlord/dbportfolio2027.
+
+
+## V6.81
+- Martin article renamed Life and Legacy throughout the site; preserves the recent GitHub homepage capitalization edit.
+- Wolff–Kishner images are in `assets/wolff-kishner/` with dark/light pairs and `figures.json`. Existing article positions are preserved, with supplied completed scheme used for the application figure. The two original paper figures (citation1 and citation2) were not supplied and retain their original external source/fallback.
+- Desktop typography, cards and image sizing remain unchanged; responsive rules apply only at <=760px. SVG sun/moon icons replace emoji glyphs.
+- Read EDITING.md for the new editor and local preview.

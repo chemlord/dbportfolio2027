@@ -1406,3 +1406,86 @@ html[data-theme=dark] .wk-reference-diagram img.wk-ref-light,html:not([data-them
  .article-page .article-end,.article-page .article-share{flex-wrap:wrap;}
  .article-page .article-body .wk-reference-diagram{margin-inline:0;}
 }
+/* V6.82 — Teaching and Wolff–Kishner spacing refinements.
+   Keep all existing desktop/mobile image dimensions and layout grids. */
+
+/* TEACHING: identical Read Article typography and spacing in both lists. */
+#science-writing .post-preview .entry-copy .mini-link,
+#reaction-articles .reaction-library-entry .wk-list-content .mini-link {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: -.02em;
+  color: var(--accent);
+  text-decoration: none;
+  position: static;
+  top: auto;
+  transform: none;
+  margin: 0;
+  padding: 0;
+}
+#science-writing .post-preview .entry-copy .mini-link:is(:hover,:focus-visible),
+#reaction-articles .reaction-library-entry .wk-list-content .mini-link:is(:hover,:focus-visible) {
+  text-decoration: underline;
+}
+#science-writing .post-preview .entry-copy .post-excerpt,
+#reaction-articles .reaction-library-entry .wk-list-content > p {
+  margin-bottom: 9px;
+}
+/* Tighten the gap before Oxidation Reactions, not the diagram itself. */
+#reaction-articles .reaction-library-entry {
+  padding-bottom: 12px;
+}
+#reaction-articles .reaction-library-entry:has(+ .reaction-family-heading) {
+  padding-bottom: 4px;
+  margin-bottom: 0;
+}
+#reaction-articles .reaction-library > .reaction-family-heading {
+  margin-top: 18px;
+}
+#reaction-articles .reaction-library-entry .wk-list-content {
+  transform: none;
+}
+
+/* WOLFF–KISHNER: generous whitespace around numbered-step diagrams.
+   Captions are visible only inside expandable disclosures. */
+.article-page[data-article-url$="/wolff-kishner-reduction"] .article-body figcaption {
+  display: none;
+}
+.article-page[data-article-url$="/wolff-kishner-reduction"] .article-body .reaction-disclosure figcaption {
+  display: block;
+}
+.article-page[data-article-url$="/wolff-kishner-reduction"] .reaction-step > figure.reaction-source-figure {
+  margin-top: 32px;
+  margin-bottom: 34px;
+}
+
+.article-page[data-article-url$="/wolff-kishner-reduction"] .reaction-scheme {
+  margin-bottom: 42px;
+}
+
+/* Reference typography — normal-weight years, italic journal volumes. */
+.article-page .article-references :is(strong,b),
+.citation-tooltip .citation-preview-text :is(strong,b) {
+  font-weight: 400;
+}
+.article-page .article-references :is(em,i),
+.citation-tooltip .citation-preview-text :is(em,i) {
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* V6.83 — selective spacing; preserve all other numbered-step gaps. */
+.article-page[data-article-url$="/wolff-kishner-reduction"] :is(#identify-reagents, #hydrazone, #methylene) > figure.reaction-source-figure {
+  margin-top: 18px;
+}
+.article-page[data-article-url$="/wolff-kishner-reduction"] #identify-reagents > figure.reaction-source-figure {
+  margin-bottom: 24px;
+}
+.article-page[data-article-url$="/wolff-kishner-reduction"] .wk-hero img { cursor: default; }
+.article-page[data-article-url$="/wolff-kishner-reduction"] figure > .mechanism-zoom-trigger {
+  display: block; width: 100%; padding: 0; margin: 0; border: 0;
+  background: transparent; box-shadow: none; line-height: 0; cursor: zoom-in;
+}
+.article-page[data-article-url$="/wolff-kishner-reduction"] figure > .mechanism-zoom-trigger img { cursor: zoom-in; }

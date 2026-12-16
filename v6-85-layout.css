@@ -1,0 +1,85 @@
+/* BEGIN V6.85 — consistent article listings and mobile layout */
+/* One Read Article treatment, matching the Teaching reaction notes. */
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) .mini-link,
+.home-band:is(#resources,#posts) .entry.post-preview .entry-copy .mini-link {
+  display:inline-block;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:-.02em;
+  color:var(--accent);
+  text-decoration:none;
+  position:static;
+  top:auto;
+  transform:none;
+  margin:0;
+  padding:0;
+}
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) .mini-link:is(:hover,:focus-visible),
+.home-band:is(#resources,#posts) .entry.post-preview .entry-copy .mini-link:is(:hover,:focus-visible) {
+  text-decoration:underline;
+}
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) > :is(.post-excerpt,p:not(.date)) {
+  margin-bottom:9px;
+}
+/* More separation between the article footer and Recent posts. */
+.article-page .article-related,
+.article-page .article-body > section.article-related { margin-top:40px; }
+.article-page .article-related-heading { margin-bottom:16px; }
+.article-page .related-post-grid { gap:16px; }
+
+@media screen and (max-width:760px) {
+  /* Maintain the desktop text-left / utility-right order, without clipping. */
+  .mast-nav { flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:8px; }
+  .mast-nav .nav {
+    order:0; flex:1 1 auto; width:auto; min-width:0;
+    flex-direction:row; flex-wrap:wrap; align-items:center;
+    gap:5px clamp(5px,1.4vw,13px); margin:0;
+  }
+  .mast-nav .nav > a { white-space:nowrap; }
+  .mast-nav .nav-tools { order:1; flex:0 0 auto; align-self:center; margin-left:auto; gap:2px; }
+  .mast-nav .nav-tools > button { width:24px; height:30px; }
+  .mast-nav .nav-tools .appearance-wrap > .appearance-toggle { width:24px; height:30px; }
+
+  /* Size all listing covers from the same responsive width and aspect ratio. */
+  :root { --listing-cover-width:clamp(108px,30vw,150px); }
+  main.wrap .entry.illustrated.post-preview,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview,
+  :is(.home-band#projects,.research-archive) .project:has(> .project-photo) {
+    grid-template-columns:minmax(0,1fr) var(--listing-cover-width);
+    gap:14px; align-items:start;
+  }
+  main.wrap .entry.illustrated.post-preview > .article-art,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .article-art,
+  :is(.home-band#projects,.research-archive) .project > .project-photo {
+    display:block; position:relative; top:0; align-self:start;
+    width:100%; min-width:0; max-width:100%; height:auto;
+    aspect-ratio:1.42; overflow:hidden; border-radius:7px; opacity:1;
+    margin:0;
+  }
+  main.wrap .entry.illustrated.post-preview > .article-art img,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .article-art img,
+  :is(.home-band#projects,.research-archive) .project > .project-photo img {
+    position:absolute; inset:0; display:block; width:100%; height:100%;
+    max-width:100%; object-fit:cover; object-position:center;
+  }
+  /* Chemical structures must remain completely visible. */
+  .entry.illustrated.post-preview .article-art:has(img[src*="ganaxolone-cover"]) img { object-fit:contain; }
+  main.wrap .entry.illustrated.post-preview > .entry-copy,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .entry-copy { min-width:0; top:0; }
+  main.wrap .reaction-library-entry { grid-template-columns:minmax(0,1fr) var(--listing-cover-width); gap:14px; }
+  main.wrap .reaction-library-entry .wk-list-cover { width:100%; min-width:0; }
+  main.wrap .reaction-library-entry .wk-list-cover img { width:100%; height:auto; object-fit:contain; }
+  .article-page .article-related,
+  .article-page .article-body > section.article-related { margin-top:48px; }
+  .article-page .article-related-heading { margin-bottom:18px; }
+  .article-page .related-post-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+}
+@media screen and (max-width:380px) {
+  /* At very narrow widths keep all six links visible, then utilities below. */
+  .mast-nav { flex-wrap:wrap; gap:8px; }
+  .mast-nav .nav { flex:1 1 100%; justify-content:space-between; gap:5px 8px; }
+  .mast-nav .nav-tools { margin-left:auto; }
+  :root { --listing-cover-width:100px; }
+}
+/* END V6.85 */

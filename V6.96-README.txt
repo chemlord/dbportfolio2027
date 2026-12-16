@@ -1,0 +1,5 @@
+DevTheChemist V6.96 — consolidated static website
+
+Extract into a new folder or back up your existing repository before copying. The ZIP contains the site files directly, including all recovered images and scripts. No earlier installers required. Start with python3 -m http.server 8000. Open index.html or reaction-practice.html.
+
+Exam diagrams use separate monochrome PNGs under assets/exam-monochrome; original article and flashcard colors are unchanged. Practice is pinned on Teaching. This package consolidates the recovered V6.81 archive and subsequent local update packages through V6.95. Uncommitted edits in your Codespace are not accessible; review your git diff before replacing files.

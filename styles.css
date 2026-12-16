@@ -1450,18 +1450,18 @@ html[data-theme=dark] .wk-reference-diagram img.wk-ref-light,html:not([data-them
 
 /* WOLFF–KISHNER: generous whitespace around numbered-step diagrams.
    Captions are visible only inside expandable disclosures. */
-.article-page[data-article-url$="/wolff-kishner-reduction"] .article-body figcaption {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] .article-body figcaption {
   display: none;
 }
-.article-page[data-article-url$="/wolff-kishner-reduction"] .article-body .reaction-disclosure figcaption {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] .article-body .reaction-disclosure figcaption {
   display: block;
 }
-.article-page[data-article-url$="/wolff-kishner-reduction"] .reaction-step > figure.reaction-source-figure {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] .reaction-step > figure.reaction-source-figure {
   margin-top: 32px;
   margin-bottom: 34px;
 }
 
-.article-page[data-article-url$="/wolff-kishner-reduction"] .reaction-scheme {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] .reaction-scheme {
   margin-bottom: 42px;
 }
 
@@ -1477,15 +1477,456 @@ html[data-theme=dark] .wk-reference-diagram img.wk-ref-light,html:not([data-them
 }
 
 /* V6.83 — selective spacing; preserve all other numbered-step gaps. */
-.article-page[data-article-url$="/wolff-kishner-reduction"] :is(#identify-reagents, #hydrazone, #methylene) > figure.reaction-source-figure {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] :is(#identify-reagents, #hydrazone, #methylene) > figure.reaction-source-figure {
   margin-top: 18px;
 }
-.article-page[data-article-url$="/wolff-kishner-reduction"] #identify-reagents > figure.reaction-source-figure {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] #identify-reagents > figure.reaction-source-figure {
   margin-bottom: 24px;
 }
-.article-page[data-article-url$="/wolff-kishner-reduction"] .wk-hero img { cursor: default; }
-.article-page[data-article-url$="/wolff-kishner-reduction"] figure > .mechanism-zoom-trigger {
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] .wk-hero img { cursor: default; }
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] figure > .mechanism-zoom-trigger {
   display: block; width: 100%; padding: 0; margin: 0; border: 0;
   background: transparent; box-shadow: none; line-height: 0; cursor: zoom-in;
 }
-.article-page[data-article-url$="/wolff-kishner-reduction"] figure > .mechanism-zoom-trigger img { cursor: zoom-in; }
+.article-page[data-article-url$="/reaction-wolff-kishner.html"] figure > .mechanism-zoom-trigger img { cursor: zoom-in; }
+
+/* BEGIN V6.85 — consistent article listings and mobile layout */
+/* One Read Article treatment, matching the Teaching reaction notes. */
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) .mini-link,
+.home-band:is(#resources,#posts) .entry.post-preview .entry-copy .mini-link {
+  display:inline-block;
+  font-size:12px;
+  font-weight:600;
+  line-height:1.5;
+  letter-spacing:-.02em;
+  color:var(--accent);
+  text-decoration:none;
+  position:static;
+  top:auto;
+  transform:none;
+  margin:0;
+  padding:0;
+}
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) .mini-link:is(:hover,:focus-visible),
+.home-band:is(#resources,#posts) .entry.post-preview .entry-copy .mini-link:is(:hover,:focus-visible) {
+  text-decoration:underline;
+}
+:is(.post-preview,.reaction-library-entry) :is(.entry-copy,.wk-list-content) > :is(.post-excerpt,p:not(.date)) {
+  margin-bottom:9px;
+}
+/* More separation between the article footer and Recent posts. */
+.article-page .article-related,
+.article-page .article-body > section.article-related { margin-top:40px; }
+.article-page .article-related-heading { margin-bottom:16px; }
+.article-page .related-post-grid { gap:16px; }
+
+@media screen and (max-width:760px) {
+  /* Maintain the desktop text-left / utility-right order, without clipping. */
+  .mast-nav { flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:8px; }
+  .mast-nav .nav {
+    order:0; flex:1 1 auto; width:auto; min-width:0;
+    flex-direction:row; flex-wrap:wrap; align-items:center;
+    gap:5px clamp(5px,1.4vw,13px); margin:0;
+  }
+  .mast-nav .nav > a { white-space:nowrap; }
+  .mast-nav .nav-tools { order:1; flex:0 0 auto; align-self:center; margin-left:auto; gap:2px; }
+  .mast-nav .nav-tools > button { width:24px; height:30px; }
+  .mast-nav .nav-tools .appearance-wrap > .appearance-toggle { width:24px; height:30px; }
+
+  /* Size all listing covers from the same responsive width and aspect ratio. */
+  :root { --listing-cover-width:clamp(108px,30vw,150px); }
+  main.wrap .entry.illustrated.post-preview,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview,
+  :is(.home-band#projects,.research-archive) .project:has(> .project-photo) {
+    grid-template-columns:minmax(0,1fr) var(--listing-cover-width);
+    gap:14px; align-items:start;
+  }
+  main.wrap .entry.illustrated.post-preview > .article-art,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .article-art,
+  :is(.home-band#projects,.research-archive) .project > .project-photo {
+    display:block; position:relative; top:0; align-self:start;
+    width:100%; min-width:0; max-width:100%; height:auto;
+    aspect-ratio:1.42; overflow:hidden; border-radius:7px; opacity:1;
+    margin:0;
+  }
+  main.wrap .entry.illustrated.post-preview > .article-art img,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .article-art img,
+  :is(.home-band#projects,.research-archive) .project > .project-photo img {
+    position:absolute; inset:0; display:block; width:100%; height:100%;
+    max-width:100%; object-fit:cover; object-position:center;
+  }
+  /* Chemical structures must remain completely visible. */
+  .entry.illustrated.post-preview .article-art:has(img[src*="ganaxolone-cover"]) img { object-fit:contain; }
+  main.wrap .entry.illustrated.post-preview > .entry-copy,
+  .home-band:is(#resources,#posts) .entry.illustrated.post-preview > .entry-copy { min-width:0; top:0; }
+  main.wrap .reaction-library-entry { grid-template-columns:minmax(0,1fr) var(--listing-cover-width); gap:14px; }
+  main.wrap .reaction-library-entry .wk-list-cover { width:100%; min-width:0; }
+  main.wrap .reaction-library-entry .wk-list-cover img { width:100%; height:auto; object-fit:contain; }
+  .article-page .article-related,
+  .article-page .article-body > section.article-related { margin-top:48px; }
+  .article-page .article-related-heading { margin-bottom:18px; }
+  .article-page .related-post-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+}
+@media screen and (max-width:380px) {
+  /* At very narrow widths keep all six links visible, then utilities below. */
+  .mast-nav { flex-wrap:wrap; gap:8px; }
+  .mast-nav .nav { flex:1 1 100%; justify-content:space-between; gap:5px 8px; }
+  .mast-nav .nav-tools { margin-left:auto; }
+  :root { --listing-cover-width:100px; }
+}
+/* END V6.85 */
+
+/* BEGIN V6.90 — restore the original outdoor gallery and widen practice cards */
+/* Use the standard Hiking & Outdoors page width, grid and photo proportions. */
+@media screen {
+ main.wrap.gallery-clean-page:has(.album-photo-layout .photo-grid){max-width:800px;}
+ .gallery-clean-page .album-photo-layout .photo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));columns:auto;gap:16px;align-items:start;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile{display:block;position:relative;aspect-ratio:4/3;width:100%;min-width:0;margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--paper);box-shadow:none;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > button{display:block;position:relative;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > button > img{display:block;position:static;width:100%;height:100%;object-fit:cover;object-position:center;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > figcaption{position:absolute;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:1px;min-height:0;max-height:35%;overflow:hidden;padding:5px 7px;background:rgba(0,0,0,.52);color:#f7f9f7;font-family:inherit;font-size:11px;font-weight:400;line-height:1.35;text-align:center;text-shadow:0 1px 1px rgba(0,0,0,.38);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:none;overflow-wrap:anywhere;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > figcaption small{display:block;font-size:9.5px;line-height:1.3;font-weight:400;color:#f1f3f1;margin-top:0;}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile:hover{border-color:var(--line);}
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;}
+}
+@media screen and (max-width:700px){.gallery-clean-page .album-photo-layout .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}}
+@media screen and (max-width:420px){.gallery-clean-page .album-photo-layout .photo-grid{grid-template-columns:minmax(0,1fr);}}
+/* Text-only reaction picker: matching typeface, clear title hierarchy and selected state. */
+.practice-page{max-width:800px;margin-inline:auto;min-width:0;font-family:inherit;}
+.practice-page .practice-picker{margin:24px 0 34px;padding:clamp(14px,3vw,24px);border:1px solid var(--line);border-radius:9px;background:var(--paper);}
+.practice-picker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px;}
+.practice-eyebrow{display:block;color:var(--accent);font-size:10px;font-weight:600;letter-spacing:.10em;text-transform:uppercase;margin-bottom:5px;}
+.practice-page .practice-picker-heading h2{font-size:20px;line-height:1.3;margin:0 0 5px;letter-spacing:-.025em;font-weight:650;}
+.practice-page .practice-picker-heading p{font-size:13px;color:var(--muted);margin:0;line-height:1.5;}
+.practice-count{font-size:11px;color:var(--muted);white-space:nowrap;padding-top:4px;}
+.practice-page .practice-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.practice-page button:not(.practice-card){font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;}
+.practice-page button:not(.practice-card):hover:not(:disabled){border-color:var(--accent);background:var(--soft);}
+.practice-page button:disabled{opacity:.45;cursor:default;}
+.practice-page button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+.practice-page .practice-options button{position:relative;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-width:0;min-height:97px;text-align:left;line-height:1.4;padding:13px 15px;white-space:normal;background:var(--bg);transition:background .18s,border-color .18s;}
+.practice-choice-category{display:flex;justify-content:space-between;gap:6px;color:var(--muted);font-size:11px;}
+.practice-choice-category span{white-space:nowrap;}
+.practice-options button strong{font-size:15px;font-weight:650;line-height:1.35;letter-spacing:-.015em;}
+.practice-choice-description{color:var(--muted);font-size:12px;line-height:1.45;}
+.practice-page .practice-options button[aria-pressed=true]{border-color:var(--accent);background:var(--soft);box-shadow:inset 3px 0 0 var(--accent);}
+.practice-page .practice-options button[aria-pressed=true] strong{color:var(--accent);}
+/* The card frame aligns with the reaction picker and standard content column. */
+.practice-page .practice-study{width:100%;max-width:none;margin-inline:auto;min-width:0;}
+.practice-page .practice-study[data-topic="wk"]{max-width:none;}
+.practice-page .practice-toolbar,.practice-page .practice-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0;}
+.practice-page .practice-progress,.practice-page .practice-hint{color:var(--muted);font-size:12px;line-height:1.45;}
+.practice-page #practice-current-topic{color:var(--ink);font-weight:650;font-size:14px;}
+.practice-progress-track{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:12px;}
+.practice-progress-track span{display:block;height:100%;background:var(--accent);width:0;transition:width .2s;}
+.practice-page .practice-card{appearance:none;-webkit-appearance:none;display:block;width:100%;padding:0;border:0;background:none;color:var(--ink);font:inherit;cursor:pointer;text-align:center;perspective:1400px;-webkit-perspective:1400px;}
+.practice-page .practice-inner{position:relative;display:grid;width:100%;transform-style:preserve-3d;-webkit-transform-style:preserve-3d;transition:transform .68s cubic-bezier(.22,.72,.24,1);will-change:transform;}
+.practice-page .practice-card.is-flipped .practice-inner{transform:rotateY(180deg);}
+.practice-page .practice-card.is-resetting .practice-inner{transition:none!important;}
+.practice-page .practice-face{position:relative;grid-area:1/1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(13px,3vw,23px);--card-fill:color-mix(in srgb,var(--soft) 75%,var(--paper));background:var(--card-fill);border:1px solid var(--line);border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transform:rotateY(0deg);overflow:hidden;isolation:isolate;}
+.practice-page .practice-answer{transform:rotateY(180deg);}
+.practice-page .practice-face::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(circle,color-mix(in srgb,var(--accent) 65%,transparent) 1.25px,transparent 2px);background-size:15px 15px;mask-image:radial-gradient(ellipse at center,transparent 48%,#000 100%);-webkit-mask-image:radial-gradient(ellipse at center,transparent 48%,#000 100%);opacity:.53;}
+.practice-page .practice-label{font-size:10px;letter-spacing:.09em;text-transform:uppercase;font-weight:650;color:var(--accent);}
+.practice-page .practice-question{font-size:clamp(14px,2.6vw,18px);font-weight:650;line-height:1.4;letter-spacing:-.015em;}
+.practice-page .practice-diagram{position:relative;display:block;width:100%;min-width:0;max-width:532px;margin-inline:auto;padding:8px;border:1px solid color-mix(in srgb,var(--ink) 45%,var(--line));border-radius:7px;}
+.practice-page .practice-card:is([data-topic="pinnick"],[data-topic="swern"]) .practice-diagram{border:0;padding:0;}
+.practice-page .practice-card[data-topic="wk"] .practice-diagram{max-width:472px;}
+.practice-page .practice-art{display:block;width:100%;position:relative;}
+.practice-page .practice-art img{display:block;width:100%;height:auto;object-fit:contain;}
+.practice-page .practice-mask{position:absolute;display:block;background:var(--card-fill);outline:1px dashed color-mix(in srgb,var(--ink) 75%,var(--line));border-radius:4px;}
+.practice-page .practice-explanation{font-size:12px;color:var(--muted);line-height:1.5;}
+.practice-page .practice-card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:9px;}
+.practice-page .practice-controls button{font-size:12px;font-weight:600;min-width:0;}
+.practice-page button.practice-primary{color:var(--accent);background:var(--soft);border-color:var(--accent);font-weight:650;}
+.practice-page .practice-source{text-align:center;margin:12px 0;}
+.practice-page #practice-feedback{min-height:1.45em;margin-bottom:4px;}
+.practice-link-row{margin:24px 0;}
+@media(max-width:480px){.practice-page .practice-picker{margin-bottom:24px;}.practice-page .practice-options{gap:8px;}.practice-page .practice-options button{padding:10px;min-height:108px;}.practice-options button strong{font-size:13px;}.practice-choice-description{font-size:11px;}.practice-choice-category{flex-wrap:wrap;font-size:10px;}.practice-count{display:none;}.practice-page .practice-controls button{padding:7px 8px;}.practice-page .practice-face{padding:13px;}.practice-page .practice-face::before{background-size:12px 12px;}}
+@media(prefers-reduced-motion:reduce){.practice-page .practice-inner,.practice-progress-track span,.practice-page .practice-options button{transition:none;}}
+/* Selective portrait frames — the original 4:3 Hiking & Outdoors style remains the default. */
+@media screen {
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile.gallery-tall { aspect-ratio:3/4; }
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile.gallery-tall > button > img { object-fit:cover;object-position:center; }
+}
+/* END V6.90 */
+
+/* BEGIN V6.91 — consistent gallery captions and keyboard controls */
+@media screen {
+ .gallery-clean-page .album-photo-layout .photo-grid .photo-tile > figcaption {
+   box-sizing:border-box; height:42px; min-height:42px; max-height:42px;
+   padding:5px 8px; display:flex; align-items:center; justify-content:center;
+   font-size:11px; line-height:15px; font-weight:400; overflow:hidden;
+ }
+ .gallery-clean-page .album-photo-layout .photo-grid .gallery-caption-text {
+   display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2;
+   overflow:hidden; max-height:30px; width:100%; text-align:center;
+ }
+}
+.practice-page .practice-keyboard-hint {display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px 12px;color:var(--muted);font-size:11px;line-height:1.7;margin:16px 0 8px;}
+.practice-keyboard-hint strong{font-weight:600;color:var(--ink);}
+.practice-keyboard-hint span{white-space:nowrap;}
+.practice-keyboard-hint kbd{display:inline-block;font:inherit;font-size:10px;min-width:16px;text-align:center;padding:0 4px;border:1px solid var(--line);border-radius:4px;background:var(--paper);color:var(--ink);}
+@media(pointer:coarse){.practice-page .practice-keyboard-hint{display:none;}}
+/* END V6.91 */
+
+
+/* V6.92 — Reaction article typography and multi-step practice diagrams. */
+.practice-page, .practice-page button, .practice-page .practice-question, .practice-page .practice-explanation { font-family:inherit; }
+.practice-page .practice-question { font-size:17px; font-weight:600; line-height:1.4; letter-spacing:-.015em; }
+.practice-page .practice-explanation { font-size:15px; font-weight:400; line-height:1.75; letter-spacing:normal; }
+.practice-page #practice-current-topic {font-weight:600;}
+.practice-page .practice-card[data-kind="mechanism"] .practice-diagram {max-width:700px;}
+.practice-page .practice-card[data-kind="mechanism"] .practice-mask { display:grid; place-items:center; color:var(--accent); font-family:inherit; font-weight:600; font-size:clamp(10px,2vw,15px); line-height:1; }
+@media(max-width:480px){.practice-page .practice-question{font-size:17px;}.practice-page .practice-explanation{font-size:14px;}}
+/* END V6.92 */
+
+/* BEGIN V6.93 — borderless mechanism art and Organic Chemistry exam mode */
+.practice-page [hidden] {display:none!important;}
+.practice-page .practice-card[data-kind="mechanism"] .practice-diagram {border:0;box-shadow:none;padding:0;border-radius:0;}
+.practice-page .practice-card[data-kind="mechanism"] .practice-mask {outline:1px dashed var(--accent);border:0;}
+.practice-page .practice-mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:22px 0 20px;}
+.practice-page .practice-mode button{font:inherit;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 16px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:7px;text-align:left;cursor:pointer;}
+.practice-page .practice-mode button[aria-pressed=true]{background:var(--soft);border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);}
+.practice-page .practice-mode strong{font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-.015em;}
+.practice-page .practice-mode span{font-size:12px;color:var(--muted);line-height:1.45;}
+.practice-page .exam-setup{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:18px;margin:0 0 24px;}
+.practice-page .exam-setup h2,.practice-page .exam-key h2{font-size:20px;font-weight:600;letter-spacing:-.025em;margin:5px 0 9px;line-height:1.3;}
+.practice-page .exam-setup p{font-size:13px;line-height:1.65;color:var(--muted);margin:0 0 16px;}
+.practice-page .exam-settings{display:grid;grid-template-columns:1.2fr .7fr 1.2fr auto;gap:12px;align-items:end;}
+.practice-page .exam-settings label{display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--muted);min-width:0;}
+.practice-page .exam-settings select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:9px;min-width:0;width:100%;}
+.practice-page .exam-settings button,.practice-page .exam-actions button,.practice-page .exam-finish button{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:6px;padding:9px 13px;cursor:pointer;}
+.practice-page .exam-settings .practice-primary,.practice-page .exam-finish .practice-primary{border-color:var(--accent);}
+.practice-page .exam-setup .exam-status{margin:11px 0 0;font-size:12px;}
+.practice-page .exam-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0;font-size:13px;color:var(--muted);}
+.practice-page .exam-paper,.practice-page .exam-key{background:#fff;color:#202124;border:1px solid #d4d4d4;border-radius:5px;padding:clamp(15px,4vw,35px);font-family:inherit;font-size:14px;line-height:1.6;}
+.practice-page .exam-paper-heading{border-bottom:1px solid #333;padding-bottom:16px;margin-bottom:24px;}
+.practice-page .exam-paper-kicker{font-size:10px;letter-spacing:.09em;color:#555;font-weight:600;}
+.practice-page .exam-paper h2{font-size:22px;line-height:1.3;letter-spacing:-.02em;color:#202124;margin:9px 0 13px;font-weight:600;}
+.practice-page .exam-paper-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#343434;}
+.practice-page .exam-name{margin:15px 0 10px;font-size:13px;}
+.practice-page .exam-paper-heading p{margin:0;font-size:13px;color:#444;}
+.practice-page .exam-question,.practice-page .exam-solution{margin:0 0 25px;padding:0 0 23px;border-bottom:1px solid #dedede;min-width:0;}
+.practice-page .exam-question h3,.practice-page .exam-solution h3{font-size:15px;font-weight:600;line-height:1.5;margin:0 0 16px;letter-spacing:-.01em;color:#202124;}
+.practice-page .exam-diagram{position:relative;margin:12px auto 18px;width:min(100%,530px);background:white;border:0;line-height:0;}
+.practice-page .exam-diagram.exam-mechanism{width:min(100%,740px);}
+.practice-page .exam-diagram img{display:block;width:100%;height:auto;object-fit:contain;}
+.practice-page .exam-blank{position:absolute;background:#fff;outline:1.5px dashed #555;border-radius:2px;display:grid;place-items:center;color:#333;font-size:clamp(10px,1.8vw,14px);font-weight:600;line-height:1;}
+.practice-page .exam-response-label{display:block;font-size:11px;font-weight:600;color:#555;margin:5px 0;}
+.practice-page .exam-response{display:block;resize:vertical;width:100%;box-sizing:border-box;font:inherit;line-height:1.5;min-height:58px;border:1px solid #bababa;border-radius:3px;padding:8px 10px;background:#fff;color:#222;}
+.practice-page .exam-response::placeholder{color:#747474;font-size:12px;}
+.practice-page .exam-full .exam-response{min-height:135px;}
+.practice-page .exam-paper-footer{text-align:center;font-size:11px;color:#555;}
+.practice-page .exam-finish{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:20px 0 25px;}
+.practice-page .exam-finish p{margin:0;color:var(--muted);font-size:12px;}
+.practice-page .exam-key{margin:24px 0;}
+.practice-page .exam-key-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #bbb;margin-bottom:20px;}
+.practice-page .exam-key-head h2{color:#222;}
+.practice-page .exam-key p,.practice-page .exam-key li{color:#333;font-size:13px;}
+@media(max-width:650px){.practice-page .exam-settings{grid-template-columns:repeat(2,minmax(0,1fr));}.practice-page .exam-actions{flex-wrap:wrap;}.practice-page .exam-paper h2{font-size:18px;}.practice-page .practice-mode button{padding:11px;}}
+@media(max-width:360px){.practice-page .exam-settings{grid-template-columns:1fr;}}
+@media print{ @page{margin:15mm;} body:has(.practice-exam:not([hidden]) #exam-result:not([hidden])) :is(header.top,footer.foot,.practice-mode,.practice-picker,.practice-study,.practice-page > p,.practice-page > h1,.exam-setup,.exam-actions,.exam-finish){display:none!important;} body:has(.practice-exam:not([hidden]) #exam-result:not([hidden])){background:#fff!important;color:#222!important;} body:has(.practice-exam:not([hidden]) #exam-result:not([hidden])) main.wrap{width:100%;max-width:none;padding:0;margin:0;} .practice-page .exam-paper,.practice-page .exam-key{border:0;padding:0;margin:0;color:#222;background:white;}.practice-page .exam-question,.practice-page .exam-solution{break-inside:avoid;}.practice-page .exam-key{break-before:page;}.practice-page .exam-response{resize:none;}.practice-page .exam-response::placeholder{color:transparent;}.practice-page .exam-blank{print-color-adjust:exact;-webkit-print-color-adjust:exact;} }
+/* END V6.93 */
+
+/* BEGIN V6.94 — CHEM 3310 examination layout and robust flip animation */
+.practice-page .practice-inner{transition:none!important;}
+.practice-page .practice-motion{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12px;color:var(--muted);margin:10px 0 4px;cursor:pointer;}
+.practice-page .practice-motion input{accent-color:var(--accent);width:14px;height:14px;}
+/* Arial is restricted to the paper and marking guide. */
+.practice-page :is(.exam-paper,.exam-key),.practice-page :is(.exam-paper,.exam-key) *{font-family:Arial,Helvetica,sans-serif;letter-spacing:normal;}
+.practice-page .exam-paper,.practice-page .exam-key{width:100%;max-width:816px;margin:0 auto;color:#111;background:#fff;box-sizing:border-box;font-size:14px;line-height:1.48;color-scheme:light;}
+.practice-page .exam-paper{background:transparent;padding:0;border:0;border-radius:0;}
+.practice-page .exam-sheet{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:100%;min-height:1000px;background:#fff;border:1px solid #ccc;border-radius:0;margin:0 0 20px;padding:42px 48px 25px;box-shadow:0 2px 7px #00000012;color:#111;}
+.practice-page .exam-sheet p,.practice-page .exam-sheet li,.practice-page .exam-sheet span,.practice-page .exam-sheet strong,.practice-page .exam-sheet h2,.practice-page .exam-sheet h3{color:#111;}
+.practice-page .exam-course-heading{text-align:center;padding:4px 0 24px;border-bottom:2px solid #222;margin:0 0 24px;}
+.practice-page .exam-course-heading .exam-course-code{font-size:27px;font-weight:700;line-height:1.2;margin:0 0 7px;}
+.practice-page .exam-course-heading h2{font-size:24px;font-weight:700;margin:0 0 6px;line-height:1.25;}
+.practice-page .exam-course-heading .exam-subtitle{font-size:19px;font-weight:700;margin:0;}
+.practice-page .exam-details{display:grid;gap:15px;margin:0 0 24px;}
+.practice-page .exam-details>div{display:flex;gap:10px;align-items:baseline;font-size:13px;}
+.practice-page .exam-details span{flex:1;border-bottom:1px solid #444;min-height:15px;}
+.practice-page .exam-details strong{min-width:116px;font-size:13px;}
+.practice-page .exam-cover-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;border-block:1px solid #555;padding:13px 0;margin-bottom:19px;}
+.practice-page .exam-cover-meta div{display:flex;flex-direction:column;gap:2px;}
+.practice-page .exam-cover-meta strong{font-size:11px;text-transform:uppercase;}
+.practice-page .exam-cover-meta span{font-size:14px;}
+.practice-page .exam-instructions h3{font-size:15px;font-weight:700;margin:0 0 7px;}
+.practice-page .exam-instructions ol{margin:0 0 19px;padding-left:22px;}
+.practice-page .exam-instructions li{margin-bottom:5px;font-size:13px;line-height:1.45;}
+.practice-page .exam-marks-table{border-collapse:collapse;width:100%;max-width:390px;align-self:center;font-size:12px;margin:4px auto 16px;}
+.practice-page .exam-marks-table caption{font-size:14px;font-weight:700;margin:0 0 7px;color:#111;}
+.practice-page .exam-marks-table :is(th,td){border:1px solid #555;text-align:center;padding:3px 12px;line-height:1.25;background:#fff;color:#111;}
+.practice-page .exam-marks-table thead th,.practice-page .exam-marks-table tfoot th,.practice-page .exam-marks-table tfoot td{font-weight:700;}
+.practice-page .exam-marks-table tbody th{font-weight:400;}
+.practice-page .exam-cover-note{font-size:10px;color:#555!important;text-align:center;margin:8px 0 12px;}
+.practice-page .exam-page-footer{margin-top:auto;padding-top:9px;border-top:1px solid #555;display:flex;justify-content:space-between;font-size:11px;line-height:1.4;}
+.practice-page .exam-question-head{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #555;padding-bottom:10px;margin-bottom:26px;font-size:11px;line-height:1.3;}
+.practice-page .exam-question-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:10px;}
+.practice-page .exam-question-title h3{font-size:18px;font-weight:700;margin:0;}
+.practice-page .exam-q-marks{white-space:nowrap;font-size:14px;}
+.practice-page .exam-question-prompt{font-size:14px;line-height:1.55;margin:0 0 14px;}
+.practice-page .exam-diagram{width:min(100%,420px);margin:16px auto 24px;}
+.practice-page .exam-diagram.exam-mechanism{width:min(100%,540px);}
+.practice-page .exam-diagram img{width:100%;height:auto;display:block;}
+.practice-page .exam-blank{font-family:Arial,Helvetica,sans-serif;color:#111!important;font-weight:700;}
+.practice-page .exam-working{display:flex;flex-direction:column;flex:1;min-height:200px;margin:6px 0 22px;}
+.practice-page .exam-response-label{font-size:12px;font-weight:700;margin:0 0 7px;color:#111;}
+.practice-page .exam-response{flex:1;min-height:215px;border:1px solid #444;border-radius:0;padding:12px;font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#111;}
+.practice-page .exam-full .exam-response{min-height:320px;}
+.practice-page .exam-drawing-space{display:none;}
+.practice-page .exam-key{margin:24px auto;padding:32px 38px;font-size:13px;}
+.practice-page .exam-key-head{flex-wrap:wrap;}
+.practice-page #exam-print-key{font:600 12px Arial,Helvetica,sans-serif;color:#222;background:white;border:1px solid #777;}
+@media screen and (max-width:650px){.practice-page .exam-sheet{min-height:0;padding:25px 19px 18px;}.practice-page .exam-course-heading .exam-course-code{font-size:24px;}.practice-page .exam-course-heading h2{font-size:21px;}.practice-page .exam-course-heading .exam-subtitle{font-size:17px;}.practice-page .exam-cover-meta{gap:8px 14px;}.practice-page .exam-question-head{margin-bottom:20px;flex-wrap:wrap;}.practice-page .exam-response{min-height:240px;}.practice-page .exam-full .exam-response{min-height:300px;}.practice-page .exam-key{padding:20px 16px;}.practice-page .exam-details strong{min-width:100px;}}
+@media print{
+ @page{size:Letter;margin:0.65in;}
+ body:has(.practice-exam:not([hidden]) #exam-result:not([hidden])) :is(.skip,.practice-page > a,.practice-page > .practice-eyebrow,.practice-page > .practice-mode,.exam-setup,.exam-actions,.exam-finish,#exam-print-key){display:none!important;}
+ body:has(.practice-exam:not([hidden]) #exam-result:not([hidden])) :is(main.wrap,.practice-page,.practice-exam,#exam-result){width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;}
+ .practice-page .exam-paper,.practice-page .exam-key{width:100%;max-width:none;margin:0;padding:0;border:0;background:#fff;color:#111;}
+ .practice-page .exam-sheet{min-height:9.42in;margin:0;padding:0;border:0;box-shadow:none;break-inside:avoid;page-break-inside:avoid;}
+ .practice-page .exam-question{break-before:page;page-break-before:always;}
+ .practice-page .exam-course-heading{padding:0 0 17px;margin-bottom:18px;}
+ .practice-page .exam-details{gap:10px;margin-bottom:18px;}
+ .practice-page .exam-cover-meta{padding:9px 0;margin-bottom:14px;gap:7px 18px;}
+ .practice-page .exam-instructions ol{margin-bottom:12px;}
+ .practice-page .exam-instructions li{font-size:10pt;margin-bottom:3px;}
+ .practice-page .exam-marks-table{font-size:9pt;margin:0 auto 7px;}
+ .practice-page .exam-marks-table :is(th,td){padding:3px 10px;}
+ .practice-page .exam-cover-note{margin:5px 0 9px;}
+ .practice-page .exam-question-prompt{font-size:11pt;}
+ .practice-page .exam-diagram{width:min(100%,4.45in);}
+ .practice-page .exam-diagram.exam-mechanism{width:min(100%,5.65in);}
+ .practice-page .exam-response{display:none!important;}
+ .practice-page .exam-drawing-space{display:block;flex:1;min-height:2in;border:1px solid #444;}
+ .practice-page .exam-full .exam-drawing-space{min-height:3.3in;}
+ .practice-page .exam-working{min-height:0;}
+ .practice-page .exam-blank{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+ body:not(.print-exam-key) .practice-page .exam-key{display:none!important;}
+ body.print-exam-key .practice-page .exam-paper{display:none!important;}
+ body.print-exam-key .practice-page .exam-key{break-before:auto;}
+ .practice-page .exam-key-head h2{font-size:16pt;}
+}
+/* END V6.94 */
+
+/* BEGIN V6.95 — custom examination metadata and editable marks */
+.practice-page .practice-exam,.practice-page .exam-setup,.practice-page .exam-customize{font-family:inherit;}
+.practice-page .exam-setup h2{letter-spacing:-.025em;font-weight:600;}
+.practice-page .exam-customize{border:1px solid var(--line);border-radius:6px;background:var(--bg);padding:12px 14px;margin:16px 0;min-width:0;}
+.practice-page .exam-customize summary{font:inherit;font-size:13px;font-weight:600;color:var(--ink);cursor:pointer;}
+.practice-page .exam-custom-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px;}
+.practice-page .exam-customize label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--muted);min-width:0;}
+.practice-page .exam-customize input{font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:8px 10px;width:100%;min-width:0;box-sizing:border-box;}
+.practice-page .exam-customize p{font-size:12px;color:var(--muted);margin:10px 0 0;line-height:1.5;}
+.practice-page .exam-mark-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px;margin:12px 0;}
+.practice-page #exam-reset-marks{font:inherit;font-size:12px;font-weight:600;border:1px solid var(--line);border-radius:5px;padding:7px 10px;cursor:pointer;color:var(--ink);background:var(--paper);}
+.practice-page .exam-course-heading,.practice-page .exam-question-head{overflow-wrap:anywhere;}
+@media(max-width:420px){.practice-page .exam-custom-fields{grid-template-columns:1fr;}}
+@media print{.practice-page .exam-customize{display:none!important;}}
+/* END V6.95 */
+
+/* BEGIN V6.96 — compact monochrome exam diagrams; featured teaching resource. */
+.practice-page .exam-diagram {width:min(100%,300px,calc(160px * var(--exam-ratio,1.8)));margin:12px auto 18px;background:#fff;}
+.practice-page .exam-diagram.exam-mechanism {width:min(100%,440px,calc(220px * var(--exam-ratio,1.8)));}
+.practice-page .exam-diagram img {display:block;width:100%;height:auto;max-height:none;filter:grayscale(1);object-fit:contain;}
+.practice-page .exam-blank {color:#000!important;outline:1px dashed #000;background:#fff;font-size:11px;}
+@media print {
+ .practice-page .exam-diagram {width:min(100%,3.05in,calc(1.65in * var(--exam-ratio,1.8)));margin:0.12in auto 0.18in;}
+ .practice-page .exam-diagram.exam-mechanism {width:min(100%,4.4in,calc(2.25in * var(--exam-ratio,1.8)));}
+ .practice-page .exam-diagram img {filter:grayscale(1);print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}
+#science-writing .practice-featured {display:block;padding:16px 18px;margin:10px 0 24px;background:var(--soft);border:1px solid var(--line);border-radius:7px;}
+#science-writing .practice-featured .entry-copy {min-width:0;}
+#science-writing .practice-featured-label {display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-size:11px;font-weight:600;border:1px solid var(--line);padding:3px 7px;border-radius:4px;line-height:1.3;margin-bottom:9px;}
+#science-writing .practice-featured-label svg {width:13px;height:13px;flex:none;}
+#science-writing .practice-featured h3 {margin:0 0 6px;font-weight:600;}
+#science-writing .practice-featured .post-excerpt {margin:0 0 9px;}
+#science-writing .practice-featured .mini-link {display:inline-block;font-size:12px;font-weight:600;line-height:1.5;letter-spacing:-.02em;color:var(--accent);text-decoration:none;}
+#science-writing .practice-featured .mini-link:is(:hover,:focus-visible) {text-decoration:underline;}
+/* END V6.96 */
+
+/* V6.96 — choose any subset of reactions. */
+.practice-page .exam-settings {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto;}
+.practice-page .exam-scope {grid-column:1/-1;border:1px solid var(--line);border-radius:6px;min-width:0;margin:0;padding:12px 14px;}
+.practice-page .exam-scope legend {font-size:12px;font-weight:600;color:var(--muted);padding:0 5px;}
+.practice-page .exam-scope-options {display:flex;flex-wrap:wrap;gap:12px 22px;}
+.practice-page .exam-scope-options label {display:flex;flex-direction:row;align-items:center;gap:7px;color:var(--ink);font-size:13px;font-weight:500;cursor:pointer;}
+.practice-page .exam-scope-options input {accent-color:var(--accent);width:16px;height:16px;margin:0;flex:none;}
+.practice-page .exam-scope-actions {display:flex;gap:16px;margin-top:10px;}
+.practice-page .exam-scope-actions button {border:0;padding:2px 0;background:none;color:var(--accent);font-size:12px;font-weight:500;}
+.practice-page .exam-scope-actions button:hover {text-decoration:underline;}
+@media(max-width:650px){.practice-page .exam-settings{grid-template-columns:repeat(2,minmax(0,1fr));}.practice-page #exam-generate{grid-column:1/-1;}.practice-page .exam-scope-options{flex-direction:column;gap:10px;}}
+@media(max-width:360px){.practice-page .exam-settings{grid-template-columns:1fr;}}
+
+/* V6.97 — Featured Reaction Practice thumbnail and spacing. */
+#science-writing > h2 { margin-bottom:16px; }
+#science-writing .practice-featured {
+  display:grid; grid-template-columns:minmax(0,1fr) 150px;
+  gap:20px; align-items:center; margin:0 0 10px; padding:16px 18px;
+}
+#science-writing .practice-featured + .post-preview {
+  margin-top:0; padding-top:10px;
+}
+#science-writing .practice-featured-cover {
+  display:block; position:relative; align-self:center; width:100%;
+  min-width:0; aspect-ratio:1.42; overflow:hidden; border-radius:7px;
+  background:var(--paper); border:1px solid var(--line);
+}
+#science-writing .practice-featured-cover img {
+  display:block; width:100%; height:100%; position:absolute; inset:0;
+  padding:7px; box-sizing:border-box; object-fit:contain;
+}
+#science-writing .practice-featured-cover:is(:hover,:focus-visible) {border-color:var(--accent);}
+@media screen and (max-width:760px) {
+  #science-writing .practice-featured {
+    grid-template-columns:minmax(0,1fr) var(--listing-cover-width,108px);
+    padding:13px 12px; gap:12px; align-items:center;
+  }
+  #science-writing .practice-featured-cover img {padding:4px;}
+}
+@media screen and (max-width:380px) {
+  #science-writing .practice-featured {grid-template-columns:minmax(0,1fr) 88px;gap:9px;padding:12px 10px;}
+}
+
+/* V6.98 — Featured resource follows the regular article grid. */
+#science-writing > .practice-featured {
+  display:grid; grid-template-columns:minmax(0,1fr) 150px;
+  gap:23px; align-items:center; margin:0 0 10px;
+  padding:8px 0 12px; background:transparent; border:0; border-radius:0;
+}
+#science-writing > .practice-featured > .practice-featured-cover {
+  display:block; position:relative; top:3px; align-self:center;
+  width:100%; min-width:0; max-width:100%; aspect-ratio:1.42;
+  background:transparent; border:0; box-shadow:none; border-radius:7px;
+  padding:0; margin:0; overflow:hidden; cursor:pointer;
+}
+#science-writing > .practice-featured > .practice-featured-cover img {
+  display:block; position:absolute; inset:0; width:100%; height:100%;
+  padding:0; object-fit:contain; object-position:center;
+}
+#science-writing .practice-featured-label {border:0; padding:0;}
+#science-writing > .practice-featured + .post-preview {
+  border-top:0; margin-top:0; padding-top:10px;
+}
+#science-writing .practice-featured-cover:focus-visible {
+  outline:2px solid var(--accent); outline-offset:3px;
+}
+@media screen and (max-width:760px) {
+  #science-writing > .practice-featured {
+    grid-template-columns:minmax(0,1fr) var(--listing-cover-width,108px);
+    gap:14px; align-items:start;
+  }
+  #science-writing > .practice-featured > .practice-featured-cover {top:0; align-self:start;}
+}
+
+/* V6.99 — a little more breathing room below the first oxidation article title. */
+#reaction-articles .reaction-family-heading + .reaction-library-entry .wk-list-content > h3 {
+  margin-bottom: 9px;
+}
+
+/* V6.101 — Slightly tighten the Teaching page footer gap. */
+main.wrap.teaching-page {
+  padding-bottom: 20px;
+}
+@media (max-width: 760px) {
+  main.wrap.teaching-page { padding-bottom: 20px; }
+}

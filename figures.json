@@ -42,5 +42,13 @@
   "reference-5": {
     "dark": "assets/wolff-kishner/reference-5-dark.webp",
     "light": "assets/wolff-kishner/reference-5-light.webp"
+  },
+  "citation-1": {
+    "dark": "assets/wolff-kishner/citation1dark.webp",
+    "light": "assets/wolff-kishner/citation1light.webp"
+  },
+  "citation-2": {
+    "dark": "assets/wolff-kishner/citation2dark.webp",
+    "light": "assets/wolff-kishner/citation2light.webp"
   }
 }
